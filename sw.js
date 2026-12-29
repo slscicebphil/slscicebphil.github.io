@@ -3,8 +3,8 @@
  * IT TOUCHES ONLY THE FILES IN THE LIST. Everything else, above all /sinulog-duty/ (the scanner, the duty map, the maintainer page) and Firebase,
  * goes straight through. Those apps have offline files of their own, and this one must never answer for them or delete theirs.
  */
-const PREFIX = 'slsci-site-', VERSION = PREFIX + '0.1.0';
-const FILES = ['/', '/sinulog/', '/logistics/', '/guides/', '/account/', '/css/site.css', '/js/site.js', '/js/door.js', '/js/logistics.js', '/js/account.js', '/fonts/archivo.woff2', '/img/logo.png', '/img/icon-192.png', '/manifest.webmanifest'];
+const PREFIX = 'slsci-site-', VERSION = PREFIX + '0.2.0';
+const FILES = ['/', '/team/', '/sinulog/', '/logistics/', '/guides/', '/account/', '/css/site.css', '/js/site.js', '/js/door.js', '/js/logistics.js', '/js/wall.js', '/js/account.js', '/fonts/archivo.woff2', '/img/logo.png', '/img/icon-192.png', '/manifest.webmanifest'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith(PREFIX) && x !== VERSION).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
