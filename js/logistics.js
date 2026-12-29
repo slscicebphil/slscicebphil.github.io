@@ -37,7 +37,7 @@ async function start(openNow) {
     store = t.m.connect(t.T);
     const api = { logiLoad: (d) => store.load(d), logiSave: (d) => store.save(d), logiPic: (d) => store.pic(d.id) };
     const call = async (a, d) => { if (my !== turn || !store) throw new Error('Closed. Sign in again.'); try { return await api[a](d); } catch (e) { if (e.code === 'NOT_OFFICER') lock('This account no longer has access.'); throw e; } };
-    ui = m.connect({ $, esc, toast, call, online: () => navigator.onLine, places: () => PLACES, status: () => 'Inactive', people: () => people, state: () => [], openSheet, closeSheet, repSay() {}, renderRep() {}, me: () => w.email });
+    ui = m.connect({ canSend: false, $, esc, toast, call, online: () => navigator.onLine, places: () => PLACES, status: () => 'Inactive', people: () => people, state: () => [], openSheet, closeSheet, repSay() {}, renderRep() {}, me: () => w.email });
     ui.show(true);
     // Closed at once when access is taken away, Logistics is turned off, or someone signs out in another window of this browser.
     const gone = (text) => { if (my === turn) lock(text); };
