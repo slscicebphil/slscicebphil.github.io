@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Surf Life Saving Cebu",
+  "short_name": "SLS Cebu",
+  "description": "The working site of Surf Life Saving Cebu, for its officers and volunteers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
