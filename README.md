@@ -6,7 +6,8 @@ One site with a door to each part. It opens at the main address of the group's G
 
 | Page | What it is | Who can open what is behind it |
 | --- | --- | --- |
-| `/` | Home | anyone |
+| `/` | The group's home page. Its missing words: `HOME` in `tools/build.py` | approved officers |
+| `/team/` | The team page: every app | approved officers |
 | `/sinulog/` | Doors to the scanner, the duty map and the maintainer page | each asks for its own sign-in |
 | `/logistics/` | Logistics, on a phone or a computer | approved officers, while a maintainer has it turned ON |
 | `/guides/` | Guides, how to install, help | anyone |
