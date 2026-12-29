@@ -1,0 +1,14 @@
+<svg class="small" aria-hidden="true" viewBox="0 0 390 236" preserveAspectRatio="xMaxYMax slice">
+<path d="M0 172 C70 150 120 164 190 148 C260 132 320 152 390 138 V190 H0Z" fill="#A9CFE4"/>
+<rect x="0" y="172" width="390" height="40" fill="#0B57A4"/>
+<path d="M14 186 H90 M120 184 H200 M20 198 H140 M176 197 H236" stroke="#3C86CB" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M0 208 Q60 200 130 207 T260 206 T390 203 V236 H0Z" fill="#F0DBA6"/>
+<path d="M276 226 L286 148 M352 226 L342 148 M281 188 L349 216 M347 188 L279 216" stroke="#0A2A54" stroke-width="4" stroke-linecap="round" fill="none"/>
+<rect x="268" y="144" width="92" height="6" fill="#0A2A54"/>
+<rect x="280" y="104" width="68" height="40" fill="#FFD21F"/>
+<rect x="288" y="112" width="32" height="18" fill="#0A2A54"/><rect x="328" y="112" width="13" height="32" fill="#ffffff"/>
+<path d="M268 105 L281 84 H347 L360 105Z" fill="#D91F2B"/>
+<rect x="222" y="126" width="4" height="100" rx="2" fill="#0A2A54"/>
+<path d="M226 129 C236 124 246 133 258 128 V144 C246 149 236 140 226 145Z" fill="#D91F2B"/>
+<path d="M226 145 C236 140 246 149 258 144 V160 C246 165 236 156 226 161Z" fill="#FFD21F"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg class="wide" aria-hidden="true" viewBox="0 0 1440 580" preserveAspectRatio="xMaxYMax slice">
+<path d="M620 420 C720 372 800 392 880 360 C960 326 1030 352 1110 330 C1210 302 1300 346 1440 318 V440 H620Z" fill="#A9CFE4"/>
+<path d="M760 424 C860 392 930 404 1010 380 C1110 352 1220 388 1440 362 V440 H760Z" fill="#8ABBD6"/>
+<rect x="0" y="420" width="1440" height="100" fill="#0B57A4"/>
+<path d="M0 446 H300 M380 446 H620 M700 446 H860 M960 440 H1240 M1320 446 H1440 M120 468 H480 M600 470 H940 M1040 466 H1380" stroke="#3C86CB" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M0 498 Q180 478 360 496 T720 494 T1080 496 T1440 488 V580 H0Z" fill="#ffffff"/>
+<path d="M0 508 Q180 488 360 506 T720 504 T1080 506 T1440 498 V580 H0Z" fill="#F0DBA6"/>
+<g>
+<path d="M1010 540 L1034 336 M1206 540 L1182 336 M1022 440 L1196 520 M1194 440 L1020 520" stroke="#0A2A54" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M1196 344 L1322 540" stroke="#0A2A54" stroke-width="9" stroke-linecap="round"/>
+<path d="M1216 376 h22 M1238 410 h22 M1260 444 h22 M1281 478 h22 M1302 510 h22" stroke="#0A2A54" stroke-width="6" stroke-linecap="round"/>
+<rect x="996" y="328" width="226" height="14" fill="#0A2A54"/>
+<rect x="1022" y="222" width="172" height="106" fill="#FFD21F"/>
+<rect x="1042" y="244" width="84" height="48" fill="#0A2A54"/>
+<rect x="1144" y="244" width="34" height="84" fill="#ffffff"/>
+<path d="M996 226 L1026 176 H1190 L1220 226Z" fill="#D91F2B"/>
+<path d="M996 296 H1022 M1194 296 H1222 M998 296 V328 M1220 296 V328" stroke="#0A2A54" stroke-width="6" fill="none"/>
+</g>
+<g>
+<rect x="850" y="250" width="8" height="292" rx="4" fill="#0A2A54"/>
+<path d="M858 256 C890 244 920 268 962 254 V300 C920 314 890 290 858 302Z" fill="#D91F2B"/>
+<path d="M858 302 C890 290 920 314 962 300 V346 C920 360 890 336 858 348Z" fill="#FFD21F"/>
+<g transform="translate(-28 0)"><rect x="1360" y="270" width="8" height="272" rx="4" fill="#0A2A54"/>
+<path d="M1368 276 C1396 264 1420 288 1460 274 V316 C1420 330 1396 306 1368 318Z" fill="#D91F2B"/>
+<path d="M1368 318 C1396 306 1420 330 1460 316 V358 C1420 372 1396 348 1368 360Z" fill="#FFD21F"/></g>
+</g>
+<g transform="rotate(9 960 460)">
+<path d="M936 540 V400 Q936 346 954 326 Q972 346 972 400 V540Z" fill="#FFD21F"/>
+<path d="M954 326 V540" stroke="#D91F2B" stroke-width="5"/>
+</g>
+</svg>
