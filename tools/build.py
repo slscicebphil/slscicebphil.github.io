@@ -2,7 +2,7 @@
 """Makes the pages of the site: python3 tools/build.py. Change the words here, raise VERSION, run it, then upload.
 The pages share one top bar and one footer, so they are written once, here. No names, emails or IDs may ever be typed in this file."""
 import os, re
-VERSION, YEAR = '0.3.0', '2027'          # YEAR: also TOUR in js/site.js
+VERSION, YEAR = '0.4.0', '2027'          # YEAR: also TOUR in js/site.js
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DUTY = '/sinulog-duty/'
 I = {'home':'<path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/>','flag':'<path d="M5 21V4M5 4c4-2 7 2 14 0v10c-7 2-10-2-14 0M5 9c4-2 7 2 14 0"/>','box':'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>','book':'<path d="M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v15"/>',
  'ask':'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.800 2.800 0 1 1 3.900 2.600c-.8.4-1.200.9-1.200 1.900M12 17v.1"/>','folder':'<path d="M3 6h6l2 2h10v11H3z"/>','print':'<path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/>',
@@ -59,20 +59,30 @@ def door(i, title, text, lock, href='', label='', line=False):
     return f'<li>{ic(i)}<div><h3>{title}</h3><p>{text}</p><p class="lock">{lock}</p></div>' + (f'<a class="btn{" line" if line else ""}" href="{href}">{label}</a>' if href else '') + '</li>'
 WIDE = open(os.path.join(ROOT, 'tools/beach-wide.svg')).read().strip(); SMALL = open(os.path.join(ROOT, 'tools/beach-small.svg')).read().strip()
 
+# ---------- The home page of the group ----------
+# HOME holds the words that the group still has to write. '' = the page shows a marked empty place that says what belongs there. Type the text between the quotes and build again.
+# Never invent facts here. No names, numbers or emails of people without their yes: anyone who has the address of this file can read it.
+HOME = {
+  'line':    ('', 'One sentence: what Surf Life Saving Cebu is'),
+  'who':     ('', 'Who we are: when the group began, who it is for, what it believes in. About 80 words'),
+  'mission': ('', 'Our mission, one or two sentences'),
+  'vision':  ('', 'Our vision, one or two sentences'),
+  'do1':     ('', 'First thing we do: a name and one sentence, for example training'),
+  'do2':     ('', 'Second thing we do: a name and one sentence'),
+  'do3':     ('', 'Third thing we do: a name and one sentence'),
+  'people':  ('', 'Our officers: names and roles, only with the yes of each person'),
+  'photos':  ('', 'Three to six photos of the group at work, with the yes of the people in them'),
+  'join':    ('', 'How to join or ask for help: what to do, and whom to write to'),
+}
+def words(k): t, need = HOME[k]; return f'<p>{t}</p>' if t else f'<p class="todo"><b>To be written</b>{need}</p>'
 walled('/', 'Surf Life Saving Cebu', f'''<section class="hero">{WIDE}{SMALL}
-<div class="wrap"><div class="in"><h1>Every operation starts here</h1><p class="long">The working site of Surf Life Saving Cebu. Our duties, our equipment, our guides and our people, in one place.</p><p class="short">Duties, equipment, guides and people, in one place.</p>
-<div class="row"><a class="btn red" href="/sinulog/">Open Sinulog {YEAR}</a><a class="btn white" href="/logistics/">Open Logistics</a></div></div></div></section>
-<section class="wrap two">
-<article class="big s"><div><h2>Sinulog {YEAR}</h2><p class="when" data-tour>First duty day: Thursday, 7 January 2027</p></div><p class="long">The Tour of Duty at the Basilica Minore del Santo Niño de Cebu. Officers run the whole duty day from here.</p><p class="short">Scanner, duty map, patient records and the daily report</p>
-<ul>{li('scan','Scan ID cards')}{li('pin','Duty map')}{li('cross','Patient records')}{li('page','Daily report')}</ul><span class="go">{ic('go')}</span><a class="btn white" href="/sinulog/">Go to Sinulog</a></article>
-<article class="big l"><div><h2>Logistics</h2><p class="when">Open all year, for every operation</p></div><p class="long">What we own, where it is and what must be replaced. It keeps going after the Sinulog, for the next deployment and the one after.</p><p class="short">Stockpile, first aid kits, radios and equipment, counts</p>
-<ul>{li('box','Stockpile')}{li('kit','First aid kits')}{li('radio','Radios and equipment')}{li('list','Counts and history')}</ul><span class="go">{ic('go')}</span><a class="btn navy" href="/logistics/">Go to Logistics</a></article>
-</section>
-<section class="band"><div class="wrap"><h2>For the whole team</h2><div class="three">
-<div><h3>Guides and help</h3><p>Step cards for every job, and what to do when something goes wrong.</p><a href="/guides/">Read the guides</a></div>
-<div><h3>People and access</h3><p>Officers, volunteers, hours and backups. Only maintainers can change these.</p><a href="{DUTY}">Manage people</a></div>
-<div><h3>Your account</h3><p>See who is signed in on this device, and what that account can open.</p><a href="/account/">Open your account</a></div>
-</div></div></section>''')
+<div class="wrap"><div class="in"><h1>Surf Life Saving Cebu Inc.</h1>{words('line')}
+<div class="row"><a class="btn red" href="/team/">Open the team page</a></div></div></div></section>
+<section class="wrap body home"><h2>Who we are</h2>{words('who')}<div class="three"><div><h3>Our mission</h3>{words('mission')}</div><div><h3>Our vision</h3>{words('vision')}</div></div>
+<h2>What we do</h2><div class="three"><div>{words('do1')}</div><div>{words('do2')}</div><div>{words('do3')}</div></div>
+<h2>Our operations</h2>
+<article class="big s one"><div><h2>Sinulog Tour of Duty {YEAR}</h2><p class="when" data-tour>First duty day: Thursday, 7 January 2027</p></div><p class="long">Our volunteers on duty at the Basilica Minore del Santo Niño de Cebu.</p><p class="short">At the Basilica Minore del Santo Niño de Cebu</p><span class="go">{ic('go')}</span><a class="btn white" href="/sinulog/">Open Sinulog {YEAR}</a></article>
+<h2>Our people</h2>{words('people')}<h2>Photos</h2>{words('photos')}<h2>Join us, or ask for help</h2>{words('join')}</section>''')
 
 tile = lambda i, t, s, u, more='': f'<li{more}><a href="{u}">{ic(i)}<b>{t}</b><span>{s}</span></a></li>'
 walled('/team/', 'Team page · Surf Life Saving Cebu', f'''<div class="head"><div class="wrap"><h1>Team page</h1><p class="when" data-tour>First duty day: Thursday, 7 January 2027</p></div></div>
@@ -93,7 +103,7 @@ page('/logistics/', 'Logistics', '''<div class="head l"><div class="wrap"><h1>Lo
 <div class="wrap body"><div class="card"><h2>Open Logistics</h2><p id="say" aria-live="polite">Checking your access…</p><p class="bad" id="bad" role="alert"></p>
 <div class="row"><button id="in" hidden>Sign in with Google</button><button id="open" hidden>Open Logistics</button><button id="again" hidden>Try again</button><button class="line" id="out" hidden>Sign out</button></div><p id="other" hidden><a href="/account/">Wrong Google Account? Open your account</a></p>
 <p id="sending" hidden>To send a kit to a station, use the duty map on the Base laptop: Menu, then Logistics. Only the map knows which places are active.</p></div>
-<h2>Good to know</h2><ul class="steps"><li>It needs internet. If a save fails, the screen says NOT saved. Press Save again, or write it on paper.</li><li>Every change is kept with the email of the person who made it. A mistake can be undone under History.</li><li>Never type a patient’s name here.</li></ul></div>
+<h2>Good to know</h2><ul class="steps"><li>The first time, start under Set up. The <a href="/sinulog-duty/guide/">guide</a> has step cards.</li><li>It needs internet. If a save fails, the screen says NOT saved. Press Save again, or write it on paper.</li><li>Every change is kept with the email of the person who made it. A mistake can be undone under History.</li><li>Never type a patient’s name here.</li></ul></div>
 <div class="app-modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Logistics form"></div></div><div id="toast" role="status" hidden></div><div hidden><div id="menu"><button id="m-rep" tabindex="-1"></button></div></div>''', DOOR, '\n<link rel="stylesheet" href="/css/logistics.css"><script type="module" src="/js/logistics.js"></script>')
 
 page('/guides/', 'Guides and help', f'''<div class="head p"><div class="wrap"><h1>Guides and help</h1><p>How to do every job, step by step.</p></div></div>
