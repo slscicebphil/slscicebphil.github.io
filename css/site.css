@@ -75,3 +75,8 @@ main { min-height:50vh; }
 @media (max-width:860px) { .links li { grid-template-columns:minmax(0, 1fr); } .links .btn { grid-column:1; } }
 .body > .bad { color:#8E0E17; font-weight:600; } .body > .bad:empty, #fsay:empty { display:none; } .card input, .card select { margin:0; } #form { align-items:stretch; gap:8px; margin-top:20px; }
 .asks h2 { margin:28px 0 4px !important; } #tools { margin-top:20px; }
+
+/* The group's home page. todo = an empty place that still waits for the group's own words (HOME in tools/build.py) */
+.todo { border:2px dashed #8FA6BF; border-radius:10px; padding:16px 18px; background:#F7FAFD; color:#33465F; max-width:44em; } .todo b { display:block; font-size:14px; color:#7A4A00; } .hero .todo { background:rgba(255,255,255,.9); font-size:17px; }
+.home .three { margin-top:20px; } .home h2 { margin-top:52px; } .home .big h2 { margin:0 0 6px; } .home > p { max-width:44em; } .big.one { max-width:760px; }
+@media (max-width:860px) { .home h2 { margin-top:36px; } .hero .todo { max-width:none; font-size:14px; padding:10px 12px; } .hero .wrap { height:auto; min-height:236px; padding-bottom:18px; } .hero .row { display:flex; } .hero .btn { min-height:44px; padding:8px 16px; font-size:15px; } }

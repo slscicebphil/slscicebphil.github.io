@@ -1,12 +1,9 @@
-/* What the Logistics screens of Sinulog Duty expect from the page they are in: its colors, its small buttons and its pop-up form. */
-:root { --slate:#334155; --muted:#526075; --line2:#cbd5e1; --band:#f1f5f9; --bg:#eef1f5; --amber:#fff4e0; --amberText:#7a4a00; }
-#lg, .sheet, #toast { font-size:15px; line-height:1.4; } #lg { padding-top:env(safe-area-inset-top); background:var(--navy) !important; } #lg > .in { background:var(--bg); padding-bottom:calc(14px + env(safe-area-inset-bottom)) !important; } #lg .in * , .sheet * { min-width:0; }
-#lg button, .sheet button { min-height:44px; padding:8px 13px; font-weight:400; border:1px solid var(--line2); border-radius:7px; background:#fff; color:var(--slate); } #lg button.dark, .sheet button.dark { background:var(--navy); color:#fff; border-color:var(--navy); }
-#lg h2, #lg h3, #lg h4, .sheet h2 { font-stretch:100%; } #lg .muted, .sheet .muted { color:var(--muted); }
-#lg input, .sheet input, .sheet select, .sheet textarea { font-size:16px; } #lg input:not([type=checkbox]), .sheet input:not([type=checkbox]):not([type=file]), .sheet select { font-family:inherit; width:100%; min-height:44px; padding:8px 10px; border:1px solid #94a3b8; border-radius:7px; background:#fff; color:inherit; }
-/* Sending a kit to a station is done on the Base laptop: only its map knows which places are active. */
-#lg [data-a=send], #lg-f [data-a=send] { display:none; }
+/* What the Logistics screens of Sinulog Duty expect from the page they are in: its pop-up form and its small message. The screens bring their own look. */
+:root { --muted:#4A5F7B; --amber:#FFEFC2; --amberText:#664400; }
+#lg { padding-top:env(safe-area-inset-top); background:#0A2A54 !important; } #lg > .in { background:#EFF3F8; padding-bottom:calc(20px + env(safe-area-inset-bottom)) !important; } #lg .in *, .sheet * { min-width:0; }
+#lg button, .sheet button { min-height:44px; padding:8px 14px; font-weight:400; border:1px solid #9FB3C9; border-radius:8px; background:#fff; color:#0A2A54; white-space:normal; } #lg > .top > button { background:transparent; color:#fff; }
+#lg input, .sheet input, .sheet select, .sheet textarea { font-size:16px; } #lg input:not([type=checkbox]), .sheet input:not([type=checkbox]):not([type=file]), .sheet select, #lg select { font-family:inherit; width:100%; min-height:44px; padding:8px 10px; border:1px solid #9FB3C9; border-radius:8px; background:#fff; color:inherit; }
+#lg h2, #lg h3, .sheet h2, .sheet h4 { font-stretch:100%; }
 .app-modal { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; background:rgba(15,23,42,.55); }
-.sheet { width:min(520px, 94vw); max-height:88vh; max-height:88dvh; overflow:auto; background:#fff; border-radius:12px; padding:18px; } .sheet h2 { margin:0 0 10px; font-size:19px; } .sheet label { display:block; margin:9px 0 3px; } .sheet p { margin:6px 0; } .sheet .actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:14px; } .sheet .alert { background:var(--amber); color:var(--amberText); padding:8px 10px; border-radius:8px; }
-#toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:30; max-width:92%; padding:10px 14px; border-radius:10px; background:var(--navy); color:#fff; }
-@media (max-width:860px) { #lg > .top { padding:8px 10px !important; } #lg .tabs { order:3; flex:1 0 100% !important; } #lg > .top h2 { flex:1; } }
+.sheet { width:min(540px, 94vw); max-height:92vh; max-height:92dvh; overflow:auto; background:#fff; border-radius:14px; padding:18px; } .sheet h2 { margin:0 0 10px; } .sheet label { display:block; margin:11px 0 4px; } .sheet p { margin:6px 0; } .sheet .actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:14px; } .sheet .alert { background:var(--amber); color:var(--amberText); padding:9px 11px; border-radius:8px; }
+#toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:30; width:max-content; max-width:92%; padding:11px 15px; border-radius:10px; background:#0A2A54; color:#fff; }
