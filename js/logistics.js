@@ -18,15 +18,16 @@ const openSheet = (html) => { $('sheet').innerHTML = html; $('modal').hidden = f
 /** Empties the screen and the memory. text = why, for the person. */
 function lock(text) {
   turn++; offs.forEach((f) => f()); offs = []; closeSheet(); if (ui) ui.show(false); if (store) store.close(); ui = store = null;
-  say({ text: text || '', in: true });
+  const still = text && text !== 'Signed out.';          // still signed in: no second sign-in button
+  say({ text: text || '', in: !still, again: still, other: /access/.test(text || '') });
 }
-function say(o) { $('say').textContent = o.say || 'Only approved officers can open Logistics.'; $('bad').textContent = o.text || ''; $('in').hidden = !o.in; $('open').hidden = !o.open; $('again').hidden = !o.again; $('out').hidden = !o.out; $('sending').hidden = !o.open; }
+function say(o) { $('say').textContent = o.say || 'Only approved officers can open Logistics.'; $('bad').textContent = o.text || ''; $('in').hidden = !o.in; $('open').hidden = !o.open; $('again').hidden = !o.again; $('out').hidden = !o.out; $('other').hidden = !o.other; $('sending').hidden = !o.open; }
 
 async function start(openNow) {
   const my = ++turn; say({ say: 'Checking your access…' });
   const w = await who(); if (my !== turn) return;
   if (w.state === 'out') return say({ in: true });
-  if (w.state !== 'yes') return say({ say: w.email ? 'Signed in as ' + w.email : '', text: w.text, again: true, out: !!w.email });
+  if (w.state !== 'yes') return say({ say: w.email ? 'Signed in as ' + w.email : '', text: w.text, again: true, other: w.state === 'no' });
   const name = 'Signed in as ' + (w.name || w.email);
   try {
     const b = await bridge(), t = await b.logisticsTools(); if (my !== turn) return;
