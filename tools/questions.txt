@@ -114,7 +114,7 @@ No names, emails, IDs or private links here: anyone can read this page.
 = No. A time out is final for that day. Be sure you are really going home.
 + return again
 ? The officer timed me out by mistake.
-= Tell Base right away. Only the Base laptop can undo it, and no time is lost.
+= Tell Base right away. Only Base can undo it, on the duty map, and no time is lost.
 + wrong accident
 ? I forgot to time out.
 = The system closes your day by itself and counts your hours up to 10 PM. If you stayed later, tell an officer.
@@ -163,7 +163,7 @@ No names, emails, IDs or private links here: anyone can read this page.
 = The Station Team Leader leads the team and talks to Base. The Medical Team Leader leads the care of patients.
 + roles
 ? What does a Scribe do?
-= Writes down each patient’s details at the station. A Scribe may also copy the papers into the patient app, if the group uses it.
+= Writes down each patient’s details at the station, on paper. If the group uses the patient app, the Scribe types them on their own phone, or copies the papers into it.
 + patient record writer
 ? I was made Scribe. What do I need?
 = Your phone with internet, and the Google Account with the email you registered with. Scan the Scribe QR code at Base. If there is no signal, keep using paper.
