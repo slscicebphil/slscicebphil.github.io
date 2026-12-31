@@ -2,7 +2,7 @@
 """Makes the pages of the site: python3 tools/build.py. Change the words here, raise VERSION, run it, then upload.
 The pages share one top bar and one footer, so they are written once, here. No names, emails or IDs may ever be typed in this file."""
 import os, re
-VERSION = '0.5.1'          # No year is typed anywhere: js/site.js works out the year and the dates
+VERSION = '0.6.0'          # No year is typed anywhere: js/site.js works out the year and the dates
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DUTY = '/sinulog-duty/'
 I = {'home':'<path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/>','flag':'<path d="M5 21V4M5 4c4-2 7 2 14 0v10c-7 2-10-2-14 0M5 9c4-2 7 2 14 0"/>','box':'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>','book':'<path d="M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v15"/>',
  'ask':'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.800 2.800 0 1 1 3.900 2.600c-.8.4-1.200.9-1.200 1.900M12 17v.1"/>','folder':'<path d="M3 6h6l2 2h10v11H3z"/>','print':'<path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/>',
@@ -80,7 +80,7 @@ tile = lambda i, t, s, u, more='': f'<li{more}><a href="{u}">{ic(i)}<b>{t}</b><s
 # One page at two addresses: /sinulog/ and /team/ (the phone icons, and the Home buttons of the apps, open /team/, also with no signal). Keep both.
 SINULOG = f'''<div class="head"><div class="wrap"><h1>Sinulog <span data-year></span></h1><p class="when" data-tour></p><p>The Tour of Duty at the Basilica Minore del Santo Niño de Cebu.</p></div></div>
 <div class="wrap body"><p class="who" id="say"></p>
-<ul class="tiles">{tile('scan','Scanner','Time volunteers in and out',DUTY + 'scanner/')}{tile('pin','Duty map','Who is where: laptop, tablet or phone',DUTY + 'dashboard/')}{tile('box','Logistics','Stockpile, kits and equipment','/logistics/')}{tile('ask','Answer questions','<span id="qn">What people asked on the site</span>','/guides/questions/manage/',' id="asked" hidden')}{tile('ask','Questions','What volunteers ask, with a search','/guides/questions/')}{tile('book','Guides','Step cards and help','/guides/')}{tile('folder','Files','Spreadsheets and folders of the group','/files/')}{tile('people','People','Officers, hours and backups',DUTY,' id="boss" hidden')}{tile('page','Account','Who is signed in here','/account/')}</ul>
+<ul class="tiles">{tile('scan','My QR code','For volunteers: get your own code',DUTY + 'my-qr/')}{tile('scan','Scanner','Time volunteers in and out',DUTY + 'scanner/')}{tile('pin','Duty map','Who is where: laptop, tablet or phone',DUTY + 'dashboard/')}{tile('box','Logistics','Stockpile, kits and equipment','/logistics/')}{tile('ask','Answer questions','<span id="qn">What people asked on the site</span>','/guides/questions/manage/',' id="asked" hidden')}{tile('ask','Questions','What volunteers ask, with a search','/guides/questions/')}{tile('book','Guides','Step cards and help','/guides/')}{tile('folder','Files','Spreadsheets and folders of the group','/files/')}{tile('people','People','Officers, hours and backups',DUTY,' id="boss" hidden')}{tile('page','Account','Who is signed in here','/account/')}</ul>
 <h2>On the duty map</h2><ul class="doors">
 {door('page','Daily report','Open Menu, then Daily report. Finish it after everyone has timed out. Tour of Duty report, in the same menu, adds up all the days.','Approved officers only')}
 {door('cross','Patient records','Used only when an Admin has turned them on. Scribes open them with the QR code at Base. Officers: Menu, then Patients and papers.','Approved officers, and the Scribes of that day')}
@@ -97,6 +97,7 @@ page('/logistics/', 'Logistics', '''<div class="head l"><div class="wrap"><h1>Lo
 
 page('/guides/', 'Guides and help', f'''<div class="head p"><div class="wrap"><h1>Guides and help</h1><p>How to do every job, step by step.</p></div></div>
 <div class="wrap body"><ul class="doors">{door('book','Sinulog Duty guide','Step cards for the scanner, the Base laptop, the daily report and the Admins.','Anyone on the team',DUTY + 'guide/','Open the guide')}
+{door('scan','My QR code','For every volunteer: sign in with the email you registered with, and save your own QR code.','Volunteers, with their registration email',DUTY + 'my-qr/','Get my QR code')}
 {door('ask','Questions volunteers ask','Search by a word: card, late, toilet, hours, certificate. It works with no signal too.','Anyone',"/guides/questions/",'Search the questions')}
 {door('print','At the Base laptop, one page','To print and keep beside the laptop: opening, scanning, sending people, closing.','Anyone','/guides/base-laptop.pdf','Open the page',True)}
 {door('print','If something goes wrong on duty, one page','To print and keep beside the laptop: no internet, a dead phone, a wrong time out, nothing works.','Anyone','/guides/if-something-goes-wrong.pdf','Open the page',True)}</ul>

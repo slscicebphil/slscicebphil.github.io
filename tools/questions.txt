@@ -56,8 +56,14 @@ No names, emails, IDs or private links here: anyone can read this page.
 
 # My card and QR code
 ? Which card do I bring?
-= The ID card from the Basilica. Our officers put a small QR label on it. The labels are given out from the first duty day.
+= Before you have your ID card from the Basilica: [your QR code](/sinulog-duty/my-qr/) on your phone, and any ID. A school ID counts. Once you have the card from the Basilica, always bring it. Our officers put a small QR label on it.
 + sticker badge
+? How do I get my QR code on my phone?
+= Open [My QR code](/sinulog-duty/my-qr/) in Chrome or Safari and sign in with the email you registered with. You see only your own code. Press Save the picture. Show it with an ID when you come and when you go home.
++ download save picture phone google
+? The page says my email is not on the list.
+= Try the email you used when you registered. Still nothing? Come on duty with any ID, and the officer finds your name. Ask the officer to add your email, then the page works for you too.
++ qr email not found registered another
 ? What is inside the QR code?
 = Only your ID number. No name, no phone number, nothing about your health.
 + privacy data
@@ -65,19 +71,25 @@ No names, emails, IDs or private links here: anyone can read this page.
 = They see only that ID number. They can’t open your details or time you in.
 + safe hack
 ? I forgot or lost my card. Can I still go on duty?
-= Yes. Tell the officer. They give you a Spare ID card for the day and link it to your name. Return the Spare ID when you time out.
+= Yes. Show your QR code on your phone, with any ID. No phone? The officer finds your name and checks your ID, or gives you a Spare ID card for the day.
 + left home missing no id
 ? My QR label is wet, torn or won’t scan.
 = The officer can type your ID number or find your name. Ask for a new label.
 + sticker damaged broken scratched
-? Can I use a photo of my QR code?
-= It may scan, but always bring the real card.
-+ picture screenshot
+? Can I use the QR code on my phone?
+= Yes, with an ID. Once you have your ID card from the Basilica, always bring that too.
++ picture screenshot photo
+? My phone is empty or broken.
+= Tell the officer your name and show an ID. They time you in by hand.
++ battery dead lowbat
+? I have no ID with me.
+= Tell the officer. An officer who knows you can say who you are.
++ forgot school
 ? Can a friend scan my card for me while I am on the way?
 = No. The officer sees your name on the screen and checks that it is you. A false time in is unfair to everyone, and Base would look for someone who is not there.
 + late proxy
 ? There is no QR label on my card yet.
-= That is fine. Tell the officer your name.
+= That is fine. Show [your QR code](/sinulog-duty/my-qr/) on your phone, with any ID.
 + sticker
 ? My name is spelled wrong.
 = Tell an officer before your certificate is made. An Admin can correct it.
