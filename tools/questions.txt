@@ -36,13 +36,13 @@ No names, emails, IDs or private links here: anyone can read this page.
 = The system our officers use to record who is on duty, when, and at which station.
 + app website program
 ? Do I need to install an app?
-= No. Only officers use it. You only need your card.
+= No. Only officers use it. You need an ID and your QR code: on your phone, or on your card from the Basilica.
 + download phone
 ? Do I need a smartphone, load or internet?
-= No. The officer’s phone does the scanning, and it works with no signal too.
+= It helps: your QR code can be on your phone, and once it is saved you need no internet to show it. Without a phone, come with any ID. The officer finds your name.
 + data wifi cellphone
 ? Do I need an account or a password?
-= No. The one exception is a volunteer chosen as Scribe, who signs in with Google.
+= Only to get your QR code on your phone: you sign in once with Google, with the email you registered with. A Scribe signs in the same way. This site never asks for your password.
 + login log in email
 ? Why not just sign a paper like before?
 = Paper gets lost, wet and hard to add up. With a scan, your hours are counted for you, and Base knows where everyone is.
@@ -120,7 +120,7 @@ No names, emails, IDs or private links here: anyone can read this page.
 
 # Time out
 ? How do I time out?
-= An officer scans your card again and taps Time out. Do this last, after the debriefing.
+= An officer scans your QR code or card again and taps Time out. Do this last, after the debriefing.
 + check out go home leave
 ? Can I come back after I time out?
 = No. A time out is final for that day. Be sure you are really going home.

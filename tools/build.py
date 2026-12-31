@@ -2,7 +2,7 @@
 """Makes the pages of the site: python3 tools/build.py. Change the words here, raise VERSION, run it, then upload.
 The pages share one top bar and one footer, so they are written once, here. No names, emails or IDs may ever be typed in this file."""
 import os, re
-VERSION = '0.6.0'          # No year is typed anywhere: js/site.js works out the year and the dates
+VERSION = '0.6.1'          # No year is typed anywhere: js/site.js works out the year and the dates
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DUTY = '/sinulog-duty/'
 I = {'home':'<path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/>','flag':'<path d="M5 21V4M5 4c4-2 7 2 14 0v10c-7 2-10-2-14 0M5 9c4-2 7 2 14 0"/>','box':'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>','book':'<path d="M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v15"/>',
  'ask':'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.800 2.800 0 1 1 3.900 2.600c-.8.4-1.200.9-1.200 1.900M12 17v.1"/>','folder':'<path d="M3 6h6l2 2h10v11H3z"/>','print':'<path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/>',
