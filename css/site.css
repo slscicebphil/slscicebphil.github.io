@@ -75,8 +75,14 @@ main { min-height:50vh; }
 @media (max-width:860px) { .links li { grid-template-columns:minmax(0, 1fr); } .links .btn { grid-column:1; } }
 .body > .bad { color:#8E0E17; font-weight:600; } .body > .bad:empty, #fsay:empty { display:none; } .card input, .card select { margin:0; } #form { align-items:stretch; gap:8px; margin-top:20px; }
 .asks h2 { margin:28px 0 4px !important; } #tools { margin-top:20px; }
+.band .group { margin-top:34px; } .group a { display:inline-block; padding:10px 0; font-weight:700; }
 
-/* The group's home page. todo = an empty place that still waits for the group's own words (HOME in tools/build.py) */
-.todo { border:2px dashed #8FA6BF; border-radius:10px; padding:16px 18px; background:#F7FAFD; color:#33465F; max-width:44em; } .todo b { display:block; font-size:14px; color:#7A4A00; } .hero .todo { background:rgba(255,255,255,.9); font-size:17px; }
-.home .three { margin-top:20px; } .home h2 { margin-top:52px; } .home .big h2 { margin:0 0 6px; } .home > p { max-width:44em; } .big.one { max-width:760px; }
-@media (max-width:860px) { .home h2 { margin-top:36px; } .hero .todo { max-width:none; font-size:14px; padding:10px 12px; } .hero .wrap { height:auto; min-height:236px; padding-bottom:18px; } .hero .row { display:flex; } .hero .btn { min-height:44px; padding:8px 16px; font-size:15px; } }
+/* Ask a question, and the page where Admins answer */
+.count { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 14px; margin-top:8px; } .count #found { margin:0; } .count button { min-height:46px; padding:8px 18px; }
+textarea { font:inherit; width:100%; padding:10px 14px; border:1px solid #8FA6BF; border-radius:6px; background:#fff; color:var(--navy); resize:vertical; } .card textarea { margin:0; } .card .small, .by, .qs .meta { font-size:15px; color:#4A5F7B; }
+#askbox { max-width:none; align-items:stretch; margin:22px 0; scroll-margin-top:10px; } #askbox h2 { margin:0; } #askbox label { margin:6px 0 -6px; } #askbox .asks { margin-top:-8px; } .said { white-space:pre-line; } .asks details .said { padding-bottom:4px; }
+#mine { background:var(--pale); border-radius:10px; padding:20px; margin:22px 0; scroll-margin-top:170px; } #mine h2 { margin:0 0 6px; } #mylist, .qs { list-style:none; margin:0; padding:0; } #mylist li { padding:14px 0; border-top:1px solid var(--line); } #mylist li > * { margin-top:6px; } #mylist .to { font-weight:600; } #mylist h3 { margin:0; font-stretch:100%; font-size:18px; } #mine button.small { min-height:46px; } #mine > .row { margin-top:12px; } #mysay:not(:empty) { margin-top:8px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; } .tabs button { min-height:46px; padding:8px 16px; background:#fff; color:var(--navy); box-shadow:inset 0 0 0 1px #8FA6BF; } .tabs [aria-pressed=true] { background:var(--navy); color:#fff; box-shadow:none; }
+.qs { max-width:820px; margin:18px 0; } .qs > li { border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:14px; } .qs > li > * + * { margin-top:8px; } .qs h3 { font-stretch:100%; } .qs label { display:block; font-weight:700; margin:12px 0 6px; } .qs .row { margin-top:16px; } .qs .bad { color:#8E0E17; font-weight:600; } .qs input { font:inherit; width:100%; min-height:50px; padding:10px 14px; border:1px solid #8FA6BF; border-radius:6px; color:var(--navy); } .qs .pick { display:block; width:100%; text-align:left; white-space:normal; margin-top:8px; font-weight:600; } #msay:empty { display:none; }
+.badge { display:inline-block; background:var(--red); color:#fff; border-radius:12px; padding:2px 10px; font-weight:700; }
+.find.still { position:static; }

@@ -16,7 +16,7 @@ export async function who() {
   let b; try { b = await bridge(); } catch (e) { B = null; return { state: 'unknown', text: 'This page needs internet for the sign-in. Connect, then press Try again.' }; }
   const u = await b.signedIn(); if (!u) return { state: 'out' };
   try { const a = await b.access(); return { state: 'yes', email: a.email, name: a.name, manage: a.manage }; }
-  catch (e) { return e.code === 'NOT_OFFICER' ? { state: 'no', email: u.email, text: 'You don’t have access. Ask a maintainer to add ' + u.email + '.' } : { state: 'unknown', email: u.email, text: 'Your access could not be checked. ' + b.why(e) }; }
+  catch (e) { return e.code === 'NOT_OFFICER' ? { state: 'no', email: u.email, text: 'You don’t have access. Ask an Admin to add ' + u.email + '.' } : { state: 'unknown', email: u.email, text: 'Your access could not be checked. ' + b.why(e) }; }
 }
 /** Calls fn once if someone signs out, or another account signs in, on any page of this browser. */
 export async function onLeave(email, fn) {

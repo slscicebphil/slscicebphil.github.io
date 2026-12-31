@@ -1,7 +1,7 @@
 /*
  * logistics.js: Logistics as a section of its own, on a phone or a computer. The records, the screens and the locks are the ones of Sinulog Duty
  * (/sinulog-duty/logistics/ and /sinulog-duty/lib/logistics.js): there is one stockpile, and the Base laptop sees the same.
- *  - Officers only. Firebase's access rules check that on every reading and saving, and that a maintainer has turned Logistics ON.
+ *  - Officers only. Firebase's access rules check that on every reading and saving, and that an Admin has turned Logistics ON.
  *  - Nothing is loaded before the sign-in was checked. When the person signs out, loses access, or Logistics is turned OFF, the screen is emptied at once.
  *  - It reads the list of people for the names only. It never reads health details, patients or scans.
  *  - Sending a kit to a station stays on the Base laptop: only its map knows which places are Active.
@@ -31,7 +31,7 @@ async function start(openNow) {
   const name = 'Signed in as ' + (w.name || w.email);
   try {
     const b = await bridge(), t = await b.logisticsTools(); if (my !== turn) return;
-    if (!t.cfg || t.cfg.on !== true) return say({ say: name, text: 'Logistics is turned off. A maintainer can turn it on: People and access, then Logistics.', again: true, out: true });
+    if (!t.cfg || t.cfg.on !== true) return say({ say: name, text: 'Logistics is turned off. An Admin can turn it on: People and access, then Logistics.', again: true, out: true });
     const { F, db } = t.T, people = ((t.people || {}).ids || []).filter((p) => p.Type !== 'Spare ID').map((p) => ({ id: p.ID, name: p.Name }));
     const m = await import('/sinulog-duty/logistics/logistics.js?v=' + b.VERSION); if (my !== turn) return;
     store = t.m.connect(t.T);
@@ -43,7 +43,7 @@ async function start(openNow) {
     const gone = (text) => { if (my === turn) lock(text); };
     offs.push(await onLeave(w.email, () => gone('Signed out.')));
     offs.push(F.onSnapshot(F.doc(db, 'officers', w.email), (s) => { if (!s.metadata.fromCache && !(s.exists() && s.data().active === true)) gone('This account no longer has access.'); }, () => gone('This account no longer has access.')));
-    offs.push(F.onSnapshot(F.doc(db, 'settings', 'main'), (s) => { if (!s.metadata.fromCache && !((s.data() || {}).logistics || {}).on) gone('Logistics was turned off by a maintainer.'); }, () => gone('Your access could not be checked.')));
+    offs.push(F.onSnapshot(F.doc(db, 'settings', 'main'), (s) => { if (!s.metadata.fromCache && !((s.data() || {}).logistics || {}).on) gone('Logistics was turned off by an Admin.'); }, () => gone('Your access could not be checked.')));
     if (my !== turn) return;
     say({ say: name, open: true, out: true }); if (openNow) ui.open();
   } catch (e) { if (my === turn) { if (store) store.close(); ui = store = null; say({ say: name, text: e.message || 'Logistics could not load. Check the internet.', again: true, out: true }); } }

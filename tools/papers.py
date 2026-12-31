@@ -10,7 +10,7 @@ def sheet(title, body, size=36):
     return f'''<div style="width: 794px; height: 1123px; box-sizing: border-box; background: #ffffff; color: #0A2A54; font-family: Archivo, sans-serif; font-size: 15.5px; line-height: 1.36; display: flex; flex-direction: column">
 <div style="background: #0A2A54; color: #ffffff; padding: 26px 44px 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h1 style="font-size: {size}px; white-space: nowrap">{title}</h1>
-<div style="font-size: 15px; text-align: right; flex: none">Surf Life Saving Cebu<br>Sinulog Tour of Duty 2027</div>
+<div style="font-size: 15px; text-align: right; flex: none">Surf Life Saving Cebu<br>Sinulog Tour of Duty</div>
 </div>
 <div style="display: flex; height: 8px; flex: none"><div style="flex: 1; background: #FFD21F"></div><div style="flex: 1; background: #0B57A4"></div><div style="flex: 1; background: #C4141F"></div></div>
 <div style="padding: 20px 44px 26px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1">
@@ -35,24 +35,24 @@ LAPTOP = sheet('At the Base laptop', '\n'.join([
      h2('Someone leaves for a while') + ol('They ask the <b>Incident Commander</b> first.', 'Open their card: <b>Excuse for a while…</b>', 'When they return: <b>Back at Base, or more time…</b>') + '<div style="margin-top: 5px">1 hour 30 minutes at most, and never past 10 PM. If they don’t return, they are timed out.</div>'),
  '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">' + state('#177A43', 'Active', 'Our team runs it today.') + state('#0B57A4', 'Occupied', 'Another group’s. Ours: Support.') + state('#C4141F', 'Inactive', 'Nobody is sent there.') + '</div>',
  '<div>' + h2('Nobody works alone') + '<table style="width: 100%; border-collapse: collapse; font-size: 15.5px"><thead>' + row(th('Place'), th('At least', True), th('At most', True), th('Leaders needed')) + '</thead><tbody>' + ''.join(row(td(a), td(b, True), td(c, True), td(d)) for a, b, c, d in PLACES) + '</tbody></table><div style="margin-top: 5px">Runners also go in twos. A stand-in <b>Incident Commander</b> is possible only while the main one is away.</div></div>',
- '<div>' + h2('Before closing') + '<ul style="columns: 2; column-gap: 30px"><li>Everyone is timed out.</li><li>Every Spare ID is back, or marked as lost.</li><li>Every phone says <b>Everything is sent</b>.</li><li>A maintainer saves a backup.</li></ul></div>',
- '<div style="border: 2px solid #0A2A54; border-radius: 8px; padding: 10px 15px"><b>Something goes wrong?</b> Turn to the page “If something goes wrong on duty”.<div style="display: flex; gap: 20px; margin-top: 14px">' + write('Maintainer on duty:', 3) + write('Mobile:', 2) + '</div></div>',
+ '<div>' + h2('Before closing') + '<ul style="columns: 2; column-gap: 30px"><li>Everyone is timed out.</li><li>Every Spare ID is back, or marked as lost.</li><li>Every phone says <b>Everything is sent</b>.</li><li>An Admin saves a backup.</li></ul></div>',
+ '<div style="border: 2px solid #0A2A54; border-radius: 8px; padding: 10px 15px"><b>Something goes wrong?</b> Turn to the page “If something goes wrong on duty”.<div style="display: flex; gap: 20px; margin-top: 14px">' + write('Admin on duty:', 3) + write('Mobile:', 2) + '</div></div>',
  '<div style="display: flex; gap: 20px; align-items: center">' + code(SITE + '/team/', 'All the apps', 'Officers only. Sign in once, with internet.') + code(SITE + '/sinulog-duty/guide/', 'Full guide', 'Step cards for every job. Needs internet.') + '</div>']))
 WRONG = [('No internet', '<b>Keep going.</b> Phones and the laptop keep every scan with its real time. Connect each one again <b>before midnight</b> and wait for Everything is sent.'),
  ('A phone died', 'Another officer scans. The first phone still holds its scans: charge it, then check <b>Sync</b>.'),
  ('The laptop died', 'Phones keep scanning. Open the duty map on another computer and sign in: all that was sent is there.'),
  ('Timed out by mistake', 'On the laptop, open their card: <b>Timed out by mistake…</b> No time is lost.'),
- ('The wrong person was timed in', 'Tell a maintainer the name and the time. On the phone: <b>Lookup</b>, the person, <b>Manual Time Out</b>.'),
- ('Someone was never scanned', 'Time them in now. Write their name and real arrival time, and give it to a maintainer.'),
- ('An orange Practice bar shows on a duty day', 'Keep scanning, nothing is lost. A maintainer adds the missing date in the tracker and loads the people again.'),
- ('“You don’t have access”', 'A maintainer checks the exact Google email under <b>Officers</b>. Scans that wait stay on the phone.'),
+ ('The wrong person was timed in', 'Tell an Admin the name and the time. On the phone: <b>Lookup</b>, the person, <b>Manual Time Out</b>.'),
+ ('Someone was never scanned', 'Time them in now. Write their name and real arrival time, and give it to an Admin.'),
+ ('An orange Practice bar shows on a duty day', 'Keep scanning, nothing is lost. An Admin adds the missing date in the tracker and loads the people again.'),
+ ('“You don’t have access”', 'An Admin checks the exact Google email under <b>Officers</b>. Scans that wait stay on the phone.'),
  ('Something is missing on one screen', 'Phone: tap <b>Sync now</b>, and <b>Tap to update</b> if it shows. Laptop: open the bell and press <b>Update now</b> if it is there.'),
  ('Everything stopped updating', 'Keep scanning. The free daily limit may be used up. It starts again at <b>4&nbsp;PM</b>.')]
 BAD = sheet('If something goes wrong on duty', '\n'.join([
  '<div style="border: 3px solid #C4141F; border-radius: 8px; padding: 10px 15px"><b>Someone is hurt or sick?</b> People first, screens later. Stay with them and call Base by radio. The app does not call for help.</div>',
  '<table style="width: 100%; border-collapse: collapse; font-size: 15.5px"><thead>' + row(th('What you see'), th('What to do')) + '</thead><tbody>' + ''.join(row(td(f'<b>{a}</b>').replace('<td style="', '<td style="width: 31%; '), td(b)) for a, b in WRONG).replace('padding: 3px 14px 4px 0', 'padding: 5px 14px 6px 0') + '</tbody></table>',
  '<div style="background: #FFF3BF; border-radius: 8px; padding: 11px 15px"><h2 style="font-size: 19px; margin-bottom: 5px">Never, while scans are waiting to be sent</h2>' + 'Tap <b>Erase</b>, clear the browser’s data, remove the icon, or take away an officer’s access.' + '</div>',
- '<div style="border: 2px solid #0A2A54; border-radius: 8px; padding: 11px 15px"><h2 style="font-size: 19px; margin-bottom: 5px">Nothing works at all</h2>Write on paper: <b>name, ID, time, in or out, and the station</b>. Then call a maintainer. Don’t start using another system in the middle of a duty day.<div style="display: flex; gap: 20px; margin-top: 18px">' + write('Maintainer 1:', 3) + write('Mobile:', 2) + '</div><div style="display: flex; gap: 20px; margin-top: 18px">' + write('Maintainer 2:', 3) + write('Mobile:', 2) + '</div></div>']), 31)
+ '<div style="border: 2px solid #0A2A54; border-radius: 8px; padding: 11px 15px"><h2 style="font-size: 19px; margin-bottom: 5px">Nothing works at all</h2>Write on paper: <b>name, ID, time, in or out, and the station</b>. Then call an Admin. Don’t start using another system in the middle of a duty day.<div style="display: flex; gap: 20px; margin-top: 18px">' + write('Admin 1:', 3) + write('Mobile:', 2) + '</div><div style="display: flex; gap: 20px; margin-top: 18px">' + write('Admin 2:', 3) + write('Mobile:', 2) + '</div></div>']), 31)
 DC = '''<!doctype html>
 <html lang="en">
 <head>

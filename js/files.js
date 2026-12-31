@@ -1,10 +1,10 @@
 /*
  * files.js: the Files page. The links are NOT in this site's code: they are in the group's private database (Firebase), files/officers and files/maintainers.
- * The locks are its access rules: every approved officer reads the first list, only maintainers read the second one, and only maintainers change them.
+ * The locks are its access rules: every approved officer reads the first list, only Admins read the second one, and only Admins change them.
  * A link here opens nothing by itself: Google still asks if that account may open the spreadsheet.
  */
 import { bridge, who } from './door.js';
-const $ = (id) => document.getElementById(id), LISTS = [['officers', 'For every officer'], ['maintainers', 'Maintainers only']];
+const $ = (id) => document.getElementById(id), LISTS = [['officers', 'For every officer'], ['maintainers', 'Admins only']];
 let B, F, me, data = {}, edit = false, sure = '', busy = false;
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const good = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && !x.username; } catch (e) { return false; } };
@@ -17,7 +17,7 @@ async function load() {
   for (const [k] of mine) { const s = await late(F.getDocFromServer(ref(k))); data[k] = ((s.exists() && s.data().list) || []).filter((x) => x && good(x.u)); }
   say(''); draw();
 }
-/** change(list) gives the new list. Read again right before saving, so two maintainers never lose each other's change. */
+/** change(list) gives the new list. Read again right before saving, so two Admins never lose each other's change. */
 async function save(k, change) {
   data[k] = await late(F.runTransaction(B.db, async (t) => { const s = await t.get(ref(k)), l = change(((s.exists() && s.data().list) || []).slice()); if (l.length > 60) throw new Error('60 links at most in one list.'); t.set(ref(k), { list: l, by: B.me(), srv: F.serverTimestamp() }); return l; }));
 }

@@ -1,7 +1,35 @@
 The questions volunteers ask. This file makes the page /guides/questions/ .
 How to change it: edit the words, raise VERSION in tools/build.py, run python3 tools/build.py, upload.
+  {tour} = the first duty day of this year, worked out by the page. Never type a year or a date of one year here.
   # a heading     ? a question     = its answer     + other words people may search for (they are not shown)
+  ~ words that mean the same when someone searches: ~ word, word = word on this page     ! small words that the search skips
 No names, emails, IDs or private links here: anyone can read this page.
+
+~ cr, kasilyas, banyo, bathroom, restroom = toilet
+~ kaon, kain, pagkaon, pagkain, gutom, pangaon, meals = food, eat
+~ nawala, nawad, nabilin, naiwan, lose = lost, forgot
+~ nalimot, nakalimot, nalimtan, nakalimutan, forget = forgot
+~ uli, mouli, uwi, uuwi = home, leave
+~ sakit, nasakit, masakit, samad, sugat = sick, hurt
+~ ulahi, naulahi, huli, nahuli = late
+~ ngalan, pangalan = name
+~ oras = hours, time
+~ sugod, magsugod, simula, magsisimula = start
+~ sinina, damit, uniporme, tshirt = shirt, uniform
+~ sakyanan, sasakyan, sakay = transport, car
+~ guba, naguba, gisi, nagisi, sira, nasira, punit = torn, broken
+~ basa, nabasa = wet
+~ kauban, kasama, higala, barkada, kaibigan = friend, together
+~ balhin, lipat = move, transfer
+~ pahulay, pahinga = break
+~ bata, menor = minor, under 18
+~ adlaw, araw = day
+~ sertipiko = certificate
+~ nars, doktor, medikal = medical
+~ selpon, telepono = phone
+~ tabang, tulong = help
+~ pasyente = patient
+! ang ng mga sa ug og ni na si sina kay ba bah ko ka ako kami kita tayo mo nako namo imong akong aking among unsa unsay unsaon ano asa saan kanusa kailan paano giunsa pwede puwede po lang man pud din rin naa may kung kon
 
 # The basics
 ? What is Sinulog Duty?
@@ -20,7 +48,7 @@ No names, emails, IDs or private links here: anyone can read this page.
 = Paper gets lost, wet and hard to add up. With a scan, your hours are counted for you, and Base knows where everyone is.
 + attendance sheet
 ? When does it start?
-= The first duty day is 7 January 2027. Scans before that are practice and don’t count.
+= Duty starts 10 days before the Sinulog Sunday, which is the third Sunday of January. {tour}. Scans before the first duty day are practice and don’t count.
 + date day schedule
 ? What is Form A, and do I need it?
 = Form A is the paper where you accept the group’s rules and give your consent. Sign it and send it before your first duty: without it, you may not be deployed. If you are under 18, a parent or guardian signs too. The app doesn’t collect it, so ask your officers where to send it.
@@ -52,7 +80,7 @@ No names, emails, IDs or private links here: anyone can read this page.
 = That is fine. Tell the officer your name.
 + sticker
 ? My name is spelled wrong.
-= Tell an officer before your certificate is made. A maintainer can correct it.
+= Tell an officer before your certificate is made. An Admin can correct it.
 + typo correction
 
 # Time in
@@ -69,7 +97,7 @@ No names, emails, IDs or private links here: anyone can read this page.
 = Yes, your time in is the time of your first scan that day.
 + before
 ? I started working but nobody scanned me.
-= Go to an officer at once. The app can’t enter a past time by itself, so tell them when you arrived. A maintainer can look at it later.
+= Go to an officer at once. The app can’t enter a past time by itself, so tell them when you arrived. An Admin can look at it later.
 + forgot time in late not scanned
 ? It says I am “Not cleared”. What does that mean?
 = Something is missing in your registration, such as training or a uniform. You can still be scanned. The officers decide what happens next.
@@ -186,7 +214,7 @@ No names, emails, IDs or private links here: anyone can read this page.
 
 # My privacy
 ? Who can see my details?
-= The approved officers and the maintainers. On some days one trusted volunteer runs the Base laptop: they see names, mobile numbers, times and places, but never health notes, emergency contacts or emails.
+= The approved officers and the Admins. On some days one trusted volunteer runs the Base laptop: they see names, mobile numbers, times and places, but never health notes, emergency contacts or emails.
 + data information
 ? Who can see my health notes?
 = Only officers, after a warning on the screen. The system records who opened them and when.
