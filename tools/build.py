@@ -2,7 +2,7 @@
 """Makes the pages of the site: python3 tools/build.py. Change the words here, raise VERSION, run it, then upload.
 The pages share one top bar and one footer, so they are written once, here. No names, emails or IDs may ever be typed in this file."""
 import os, re
-VERSION = '0.6.2'          # No year is typed anywhere: js/site.js works out the year and the dates
+VERSION = '0.7.0'          # No year is typed anywhere: js/site.js works out the year and the dates
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DUTY = '/sinulog-duty/'
 I = {'home':'<path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/>','flag':'<path d="M5 21V4M5 4c4-2 7 2 14 0v10c-7 2-10-2-14 0M5 9c4-2 7 2 14 0"/>','box':'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>','book':'<path d="M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v15"/>',
  'ask':'<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.800 2.800 0 1 1 3.900 2.600c-.8.4-1.200.9-1.200 1.900M12 17v.1"/>','folder':'<path d="M3 6h6l2 2h10v11H3z"/>','print':'<path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/>',
@@ -23,7 +23,8 @@ WALL = '''<div id="wall" class="wrap body"><div class="gate"><img src="/img/logo
 <div id="inside" hidden>
 %s
 </div>'''
-def walled(path, title, body, extra=''): page(path, title, WALL % body, DOOR, '\n<script type="module" src="/js/wall.js"></script>' + extra, ' class="shut"')
+def walled(path, title, body, extra='', csp=None): page(path, title, WALL % body, csp or DOOR, '\n<script type="module" src="/js/wall.js"></script>' + extra, ' class="shut"')
+SELF = DOOR.replace('frame-src ', "frame-src 'self' ")          # the officers' home page opens the scanner and the duty map once, unseen (js/ready.js)
 def page(path, title, body, csp=PLAIN, extra='', cls=''):
     cur = lambda u: ' aria-current="page"' if u == {'/team/': '/sinulog/'}.get(path, path) else ''
     html = f'''<!DOCTYPE html>
@@ -64,6 +65,7 @@ WIDE = open(os.path.join(ROOT, 'tools/beach-wide.svg')).read().strip(); SMALL = 
 walled('/', 'Sinulog Tour of Duty · Surf Life Saving Cebu', f'''<section class="hero">{WIDE}{SMALL}
 <div class="wrap"><div class="in"><h1>Every operation starts here</h1><p class="long">The working site of our Sinulog Tour of Duty. The duty, our equipment, our guides and our people, in one place.</p><p class="short">The Sinulog Tour of Duty, in one place.</p>
 <div class="row"><a class="btn red" href="/sinulog/">Open Sinulog&nbsp;<span data-year></span></a><a class="btn white" href="/logistics/">Open Logistics</a></div></div></div></section>
+<div class="wrap"><div id="ready" role="status" hidden></div></div>
 <section class="wrap two">
 <article class="big s"><div><h2>Sinulog <span data-year></span></h2><p class="when" data-tour></p></div><p class="long">The Tour of Duty at the Basilica Minore del Santo Niño de Cebu. Officers run the whole duty day from here.</p><p class="short">Scanner, duty map, patient records and the daily report</p>
 <ul>{li('scan','Scan ID cards')}{li('pin','Duty map')}{li('cross','Patient records')}{li('page','Daily report')}</ul><span class="go">{ic('go')}</span><a class="btn white" href="/sinulog/">Go to Sinulog</a></article>
@@ -74,19 +76,20 @@ walled('/', 'Sinulog Tour of Duty · Surf Life Saving Cebu', f'''<section class=
 <div><h3>Guides and help</h3><p>Step cards for every job, and what to do when something goes wrong.</p><a href="/guides/">Read the guides</a></div>
 <div><h3>People and access</h3><p>Officers, volunteers, hours and backups. Only Admins can change these.</p><a href="{DUTY}">Manage people</a></div>
 <div><h3>Your account</h3><p>See who is signed in on this device, and what that account can open.</p><a href="/account/">Open your account</a></div>
-</div><p class="group">About our group: <a href="{GROUP}">www.slsciph.com</a></p></div></section>''')
+</div><p class="group">About our group: <a href="{GROUP}">www.slsciph.com</a></p></div></section>''', '\n<script type="module" src="/js/ready.js"></script>', SELF)
 
 tile = lambda i, t, s, u, more='': f'<li{more}><a href="{u}">{ic(i)}<b>{t}</b><span>{s}</span></a></li>'
 # One page at two addresses: /sinulog/ and /team/ (the phone icons, and the Home buttons of the apps, open /team/, also with no signal). Keep both.
 SINULOG = f'''<div class="head"><div class="wrap"><h1>Sinulog <span data-year></span></h1><p class="when" data-tour></p><p>The Tour of Duty at the Basilica Minore del Santo Niño de Cebu.</p></div></div>
 <div class="wrap body"><p class="who" id="say"></p>
+<div id="ready" role="status" hidden></div>
 <ul class="tiles">{tile('scan','My QR code','For volunteers: get your own code',DUTY + 'my-qr/')}{tile('scan','Scanner','Time volunteers in and out',DUTY + 'scanner/')}{tile('pin','Duty map','Who is where: laptop, tablet or phone',DUTY + 'dashboard/')}{tile('box','Logistics','Stockpile, kits and equipment','/logistics/')}{tile('ask','Answer questions','<span id="qn">What people asked on the site</span>','/guides/questions/manage/',' id="asked" hidden')}{tile('ask','Questions','What volunteers ask, with a search','/guides/questions/')}{tile('book','Guides','Step cards and help','/guides/')}{tile('folder','Files','Spreadsheets and folders of the group','/files/')}{tile('people','People','Officers, hours and backups',DUTY,' id="boss" hidden')}{tile('page','Account','Who is signed in here','/account/')}</ul>
 <h2>On the duty map</h2><ul class="doors">
 {door('page','Daily report','Open Menu, then Daily report. Finish it after everyone has timed out. Tour of Duty report, in the same menu, adds up all the days.','Approved officers only')}
 {door('cross','Patient records','Used only when an Admin has turned them on. Scribes open them with the QR code at Base. Officers: Menu, then Patients and papers.','Approved officers, and the Scribes of that day')}
 </ul>
 <p class="note">Sign in once on this device. The scanner, the duty map, Logistics and the Admin page then know who you are. The guides, the questions and the Privacy Notice need no sign-in.</p></div>'''
-for u in ('/sinulog/', '/team/'): walled(u, 'Sinulog · Surf Life Saving Cebu', SINULOG, '\n<script type="module" src="/js/team.js"></script>')
+for u in ('/sinulog/', '/team/'): walled(u, 'Sinulog · Surf Life Saving Cebu', SINULOG, '\n<script type="module" src="/js/team.js"></script>\n<script type="module" src="/js/ready.js"></script>', SELF)
 
 page('/logistics/', 'Logistics', '''<div class="head l"><div class="wrap"><h1>Logistics</h1><p>The stockpile, the first aid kits and the equipment of Surf Life Saving Cebu, all year.</p></div></div>
 <div class="wrap body"><div class="card"><h2>Open Logistics</h2><p id="say" aria-live="polite">Checking your access…</p><p class="bad" id="bad" role="alert"></p>
@@ -102,8 +105,8 @@ page('/guides/', 'Guides and help', f'''<div class="head p"><div class="wrap"><h
 {door('print','At the Base laptop, one page','To print and keep beside the laptop: opening, scanning, sending people, closing.','Anyone','/guides/base-laptop.pdf','Open the page',True)}
 {door('print','If something goes wrong on duty, one page','To print and keep beside the laptop: no internet, a dead phone, a wrong time out, nothing works.','Anyone','/guides/if-something-goes-wrong.pdf','Open the page',True)}</ul>
 <h2 id="install">Put this site on your phone</h2>
-<h3>iPhone</h3><ol class="steps"><li>Open the <a href="/team/">Sinulog page</a> in Safari, not in Messenger’s own browser.</li><li>Tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open it from the new icon and sign in once, while you have internet. Then open the scanner once, so it also works with no signal.</li></ol>
-<h3>Android</h3><ol class="steps"><li>Open the <a href="/team/">Sinulog page</a> in Chrome, not in Messenger’s own browser.</li><li>Tap the three dots, then <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open it from the new icon and sign in once, while you have internet. Then open the scanner once, so it also works with no signal.</li></ol>
+<h3>iPhone</h3><ol class="steps"><li>Open the <a href="/">home page</a> in Safari, not in Messenger’s own browser.</li><li>Tap the Share button, then <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open it from the new icon and sign in once, while you have internet. Keep that page open until it says <b>Ready for no signal</b>.</li></ol>
+<h3>Android</h3><ol class="steps"><li>Open the <a href="/">home page</a> in Chrome, not in Messenger’s own browser.</li><li>Tap the three dots, then <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open it from the new icon and sign in once, while you have internet. Keep that page open until it says <b>Ready for no signal</b>.</li></ol>
 <p><b>Is the old scanner icon on your phone?</b> Open it first, go to Sync and wait for Everything is sent. Then remove the old icon and use only the new one.</p>
 <h2 id="wrong">When something goes wrong</h2><ul class="steps"><li><b>No signal:</b> keep scanning. The phone keeps every scan and sends it later.</li><li><b>Not approved:</b> ask an Admin to check the exact email of your Google Account.</li><li><b>Never</b> tap Erase, clear the browser’s data or remove the icon while scans are waiting.</li><li><b>Nothing works:</b> write the name, the ID, the time, in or out, and the station on paper. Then call an Admin.</li></ul></div>''')
 

@@ -9,7 +9,7 @@ One site with a door to each part. It opens at the main address of the group's G
 | Page | What it is | Who can open what is behind it |
 | --- | --- | --- |
 | `/` | The first page: Sinulog and Logistics | approved officers |
-| `/sinulog/` | Every app of the duty. `/team/` is the same page: the icons on phones and the Home buttons of the apps open it, also with no signal. Never remove it | approved officers |
+| `/sinulog/` | Every app of the duty. `/team/` is the same page: the Home buttons of the apps open it, also with no signal. Never remove it. The icon on a phone opens `/`. `js/ready.js` makes a phone ready for no signal by itself, on both pages | approved officers |
 | `/logistics/` | Logistics, on a phone or a computer | approved officers, while an Admin has it turned ON |
 | `/guides/` | Guides, how to install, help | anyone |
 | `/guides/questions/` | Questions volunteers ask, with a search, and Ask a question | anyone, no account |

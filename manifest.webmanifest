@@ -3,7 +3,7 @@
   "name": "Surf Life Saving Cebu",
   "short_name": "SLS Cebu",
   "description": "The working site of Surf Life Saving Cebu, for its officers and volunteers.",
-  "start_url": "/team/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
